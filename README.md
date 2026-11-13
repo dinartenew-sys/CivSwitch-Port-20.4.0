@@ -97,9 +97,9 @@ changes.** The verified PC backup is retained for recovery; do not delete it.
   files and complete acquisition cleanup.
 - Clean console bridge termination and release of its sockets and allocations.
 
-The summary JSON records the failing control if the inherited FS profile differs
-on 20.4.0. The full `reserved-gap-....json`, captured proof bytes and native worker
-plans remain in the run folder for further diagnosis. No unverified replacement
+A failed run records its error and failure summary in the summary JSON, but it does
+not yet name the failing control. The full `reserved-gap-....json`, captured proof
+bytes and native worker plans remain in the run folder for further diagnosis. No unverified replacement
 firmware offsets have been invented.
 
 Passing this check establishes only the bounded FS memory proof in that run.

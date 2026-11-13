@@ -14,7 +14,7 @@ Hardware evidence already received:
   queries passed, peak eleven owned FS handles, all requests joined and resources
   released, 631 bridge exchanges. No acquisition or save writes were attempted.
 
-Offline validation covers 50 tests:
+Offline validation covers 84 tests (`node --test ./tests/*.test.cjs`):
 
 - Existing bridge framing, SDK gating, dynamic frames, ownership, application
   worker checks and host/bridge version agreement.
@@ -33,15 +33,27 @@ Offline validation covers 50 tests:
   causes no scratch path calls and retains resources. Successful full setup
   reaches its first scratch write only after ten sessions qualify and the
   metadata copy and monitor are released.
+- Layout A and Layout C topology, the stop-at-scratch switch, the filler-role
+  switch and its layout rule, and the stall report that names the pending call.
 
-All CommonJS syntax is checked. Build-only stages/imports runtime dependencies
-and compiles the payload without a connection. Distributed upstream inputs are
-checked against their pinned Git blob identities. The ZIP has a complete SHA-256
-manifest and archive integrity check.
+Syntax: the generated payload is parsed as CommonJS (`host.test.cjs`). No test
+syntax-checks every `.cjs` file under `port/`; a module is checked only when a
+test loads it. Build-only stages and imports the runtime dependencies and compiles
+the payload without a connection.
 
-Offline tests use mocks and fixtures. v0.7.0 has not run on the console. The
-larger connection setup, FS read/write/restoration proof, later native stages,
-complete port and sustained reliability remain unverified.
+Upstream inputs: this is a manual check, not an automated test. Of 68 inputs in
+`SOURCE-INPUTS.json`, 61 unadapted inputs match their pinned Git blob IDs, and 5
+are adapted and skipped. Two differ. `find-metadata.cjs` matches its pin in this
+repository, so the kit archive's copy is the one that differs. `NOTICE.md` is pinned
+at a root path that is not present in this repository.
+
+Manifest: `SHA256SUMS` lists the repository files. The entries match the working
+tree when checked by hand. No archive step is in this repository.
+
+Offline tests use mocks and fixtures. v0.7.0 has run on the console: 16 hardware
+reports, all `FS_MEMORY_CHECK_INCOMPLETE`, listed in the sections below. The larger
+connection setup, FS read/write/restoration proof, later native stages, complete
+port and sustained reliability remain unverified.
 
 ## Layout and filler-topology diagnostics (2026-11-13, not in the release)
 
