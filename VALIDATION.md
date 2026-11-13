@@ -75,3 +75,29 @@ limit. The compact ten-session setup remains the supported layout. The
 Whether the trigger's extent-present result depends on the filler roles remains
 untested. Upstream's reference result for `extent-present` (returns 0 on its save)
 has not been reproduced on this console with either layout.
+
+## Close-out of the full-FS race work (2026-11-13)
+
+Status: the bounded FS-memory check is the deliverable of v0.7.0. The full filesystem
+port (`fullFilesystemSupport`) remains unverified and is paused.
+
+- Default trigger path on 20.4.0: no address-access proof has been recorded. In the
+  Layout A and Layout C full runs, the extent-present marker was never selected
+  (0 marker hits in 21 and 14 executed waves).
+- Trigger results on 20.4.0: fs 2-1 (path not found), fs 2-6005, and 0 without marker
+  selection. Upstream's reference expects extent-present to return 0 on its save. The
+  cause is not identified.
+- Layout: Layout C matches Layout A on successful-trigger timing. The evidence is
+  thin (one successful trigger in Layout C). Under the proposal's stop rule, session
+  layout work is stopped.
+- Filler topology: upstream's thirteen-session setup stalls at the thirteenth owned
+  session. The clone request is issued at twelve owned handles and never returns,
+  the v0.6.3 stall condition. The compact ten-session setup remains.
+- Save: the save on this console contains `XSTRIG.Civ7Save` with a different size and
+  checksum from upstream's prepared file. This code does not read that file. The
+  difference is recorded but not tested.
+- `dump_codefs.py` is untracked and was not run. It uses retarget reads, which can
+  write to FS memory, and it needs a live bridge. It is not part of the release.
+
+Re-open only with one of: a handle design that reaches thirteen sessions without a
+clone at twelve owned handles, or 20.4.0 system-module bytes for offline analysis.
